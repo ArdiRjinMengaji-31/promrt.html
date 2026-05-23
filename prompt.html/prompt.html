@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Makan Biadap - Cita Rasa Autentik Nusantara</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --coklat-kayu: #4E342E;
+            --hijau-daun: #2D5A27;
+            --kuning-janur: #FFD700;
+            --putih-krem: #FDFBF7;
+            --text-dark: #2C2C2C;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--putih-krem); color: var(--text-dark); line-height: 1.6; }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--coklat-kayu); font-weight: bold; }
+        nav { display: flex; gap: 30px; }
+        nav a { text-decoration: none; color: var(--coklat-kayu); font-weight: 600; font-size: 15px; transition: 0.3s; }
+        nav a:hover { color: var(--hijau-daun); }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), 
+                        url('https://i.pinimg.com/1200x/d0/dd/63/d0dd63bf43207f143cec795d2ebaa1a0.jpg') center/cover no-repeat;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; padding: 0 20px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--kuning-janur); margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.4rem; max-width: 700px; font-weight: 300; border-top: 2px solid var(--kuning-janur); padding-top: 15px; }
+
+        /* Cards & Sections */
+        .section { padding: 80px 8%; text-align: center; }
+        .h1-serif { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--coklat-kayu); margin-bottom: 10px; }
+        .sub-title { color: var(--hijau-daun); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
+        
+        /* Layanan Cards */
+        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 230px; object-fit: cover; }
+        .card-body { padding: 25px; border-top: 5px solid var(--hijau-daun); }
+        .card-body h3 { font-family: 'Playfair Display', serif; margin-bottom: 10px; font-size: 1.5rem; }
+
+        /* Testimoni Section */
+        .testi-section { background-color: var(--coklat-kayu); color: white; }
+        .testi-card { background: rgba(255,255,255,0.1); padding: 40px; border-radius: 15px; border: 1px solid var(--kuning-janur); text-align: left; }
+        .testi-card .rating { color: var(--kuning-janur); margin-bottom: 10px; }
+        .testi-card p { font-style: italic; margin-bottom: 20px; }
+        .user-info { display: flex; align-items: center; gap: 15px; }
+        .user-info img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--kuning-janur); }
+
+        /* Footer */
+        footer { background: #1a1a1a; color: #d1d1d1; padding: 60px 8% 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; border-bottom: 1px solid #333; padding-bottom: 40px; }
+        .footer-col h4 { color: white; font-family: 'Playfair Display', serif; margin-bottom: 20px; font-size: 1.4rem; }
+        .social-links a { color: var(--kuning-janur); font-size: 24px; margin-right: 20px; transition: 0.3s; }
+        .social-links a:hover { color: white; }
+        
+        .thank-you { text-align: center; padding-top: 30px; font-size: 0.9rem; letter-spacing: 1px; }
+
+        /* Responsivitas */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 20px; padding: 20px; }
+            .hero h1 { font-size: 3rem; }
+            nav { gap: 15px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Warung Biadap</div>
+        <nav>
+            <a href="#">BERANDA</a>
+            <a href="#menu">MENU</a>
+            <a href="#layanan">LAYANAN</a>
+            <a href="#testimoni">TESTIMONI</a>
+            <a href="#kontak">KONTAK</a>
+        </nav>
+        <div class="header-right"></div>
+    </header>
+
+    <section class="hero">
+        <h1>Warung makan Biadap</h1>
+        <p>Cita Rasa Masakan Indonesia Autentik di Jantung Pluto. Mulai dari Rp 30.000,-</p>
+    </section>
+
+    <section id="layanan" class="section">
+        <span class="sub-title">Kenikmatan Tiada Tara</span>
+        <h2 class="h1-serif">Layanan Kami</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://awsimages.detik.net.id/community/media/visual/2023/10/27/omah-yung-ginah-14_169.jpeg?w=600&q=90" alt="Dine In">
+                <div class="card-body">
+                    <h3>Suasana yang sangat Biadap sekali</h3>
+                    <p>Makan dengan nuansa rumah tradisional yang tenang dan asri.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://akcdn.detik.net.id/community/media/visual/2018/05/16/9f941625-160e-4aee-8b08-49d76d844d3e.jpeg?w=700&q=90" alt="Menu">
+                <div class="card-body">
+                    <h3>Menu Spesialis</h3>
+                    <p>Gurame Bakar.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://static.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/p2/124/2024/06/09/7-Rekomendasi-Es-Teler-yang-Segar-dan-Enak-Sampai-Bikin-Ngiler-1518934036.jpg" alt="Minuman">
+                <div class="card-body">
+                    <h3>Segarnya Nusantara</h3>
+                    <p>Aneka Es tradisional,.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimoni" class="section testi-section">
+        <h2 class="h1-serif" style="color: var(--kuning-janur);">Suara Pengunjung</h2>
+        <div class="grid">
+            <div class="testi-card">
+                <div class="rating">★★★★★</div>
+                <p>"Gurame bakarnya meresap sampai ke dalam, sambal matahnya juga juara. Tempatnya sangat cocok untuk makan keluarga."</p>
+                <div class="user-info">
+                    <img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1561112814/otgyr5rhfwy5xw0hhzpf.jpg" alt="Wajah Pengunjung">
+                    <div>
+                        <strong>Kucing Ndas ireng</strong><br>
+                        <small>Pelanggan Setia</small>
+                    </div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <div class="rating">★★★★★</div>
+                <p>"es telernya juara banget buat santai sore. Atmosfer vibesnya bikin kangen kampung halaman."</p>
+                <div class="user-info">
+                    <img src="https://rricoid-assets.obs.ap-southeast-4.myhuaweicloud.com/berita/Surabaya/o/1751865308492-1000353548/u07kypka4il1w7e.png" alt="Wajah Pengunjung">
+                    <div>
+                        <strong>Pejabat negara </strong><br>
+                        <small>pelanggan setia</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Warung makan Biadap</h4>
+                <p>Desa Mars kec.Merkurius Kab.pluto,<br>Bumi,31012009</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hubungi Kami</h4>
+                <p><i class="fas fa-phone"></i> 082139905350</p>
+                <p><i class="fas fa-clock"></i> Buka Setiap Hari: 08.00-00.00</p>
+            </div>
+            <div class="footer-col">
+                <h4>Ikuti Kami</h4>
+                <div class="social-links">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="whatsapp://send?phone=+6282139905350&text=Halo%20Warung%20Biadap" title="Chat WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="thank-you">
+            <p>Matur Nuwun. Terima kasih atas kunjungan Anda di Warung makan Biadap.</p>
+            <p style="font-size: 10px; margin-top: 10px; opacity: 0.5;">&copy; 2026 Warung Biadap Kediri. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
